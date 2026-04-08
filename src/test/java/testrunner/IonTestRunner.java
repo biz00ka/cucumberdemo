@@ -1,11 +1,19 @@
 package testrunner;
 
+import io.cucumber.testng.AbstractTestNGCucumberTests;
+import io.cucumber.testng.CucumberOptions;
+import org.testng.annotations.DataProvider;
 
-import org.junit.platform.suite.api.IncludeEngines;
-import org.junit.platform.suite.api.SelectClasspathResource;
-import org.junit.platform.suite.api.Suite;
+@CucumberOptions(features = "classpath:features",
+        glue = { "stepdef", "hooks" },
+        plugin = { "pretty",
+        "html:target/cucumber-reports", "json:target/json-reports" },
+        publish = true)
+public class IonTestRunner extends AbstractTestNGCucumberTests {
 
-@Suite
-@IncludeEngines("cucumber")
-@SelectClasspathResource("features")
-public class IonTestRunner {}
+    @Override
+    @DataProvider(parallel = true)
+    public Object[][] scenarios() {
+        return super.scenarios();
+    }
+}

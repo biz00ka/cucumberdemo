@@ -1,5 +1,6 @@
 package org.example.pages;
 
+import org.openqa.selenium.Alert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -17,7 +18,7 @@ public class CommonPagesActions {
 
     public CommonPagesActions(WebDriver driver)
     {
-        System.out.println("driver is "+driver);
+        //System.out.println("driver is "+driver);
         this.driver=driver;
         this.wait= new WebDriverWait(driver, Duration.ofSeconds(20));
     }
@@ -61,6 +62,23 @@ public class CommonPagesActions {
     public WebElement verifyElement(WebElement element)
     {
         return wait.until(ExpectedConditions.elementToBeClickable(element));
+    }
+
+    public void fillTextBox(WebElement element, String value)
+    {
+        wait.until(ExpectedConditions.elementToBeClickable(element)).sendKeys(value);
+    }
+
+    public void acceptAlert()
+    {
+        Alert alert= driver.switchTo().alert();
+        alert.accept();
+    }
+
+    public void dismissAlert()
+    {
+        Alert alert= driver.switchTo().alert();
+        alert.dismiss();
     }
 
 }

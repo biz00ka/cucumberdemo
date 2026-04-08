@@ -1,11 +1,11 @@
 package org.example.pages;
 
 
-import org.junit.jupiter.api.Assertions;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
+import org.testng.Assert;
 
 public class DataPortalPage extends CommonPagesActions{
 
@@ -23,6 +23,6 @@ public class DataPortalPage extends CommonPagesActions{
 
     public void verifyDataPortalPage()
     {
-        Assertions.assertTrue(verifyElement(dataPortal).isDisplayed(),"Data portal text is not present");
+        Assert.assertTrue(verifyElement(dataPortal).isDisplayed(),"Data portal text is not present");
     }
 }

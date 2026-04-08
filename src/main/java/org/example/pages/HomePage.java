@@ -1,10 +1,10 @@
 package org.example.pages;
 
-import org.junit.jupiter.api.Assertions;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
+import org.testng.Assert;
 
 
 public class HomePage extends CommonPagesActions{
@@ -48,7 +48,7 @@ public class HomePage extends CommonPagesActions{
 
     public void verifyAnalyticsHeader()
     {
-        Assertions.assertTrue(verifyElement(analyticsHeader).isDisplayed(),"Element not present.");
+        Assert.assertTrue(verifyElement(analyticsHeader).isDisplayed(),"Element not present.");
 
     }
 
